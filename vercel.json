@@ -1,0 +1,14 @@
+{
+  "framework": null,
+  "installCommand": "npx --yes bun@1.3.14 install --frozen-lockfile",
+  "buildCommand": "npm run build:bioi",
+  "outputDirectory": "dist",
+  "redirects": [{"source": "/", "destination": "/via", "permanent": false}],
+  "rewrites": [
+    {"source": "/via", "destination": "/via/index.html"},
+    {
+      "source": "/via/:page(test|design|console|firmware|settings|debug|errors)",
+      "destination": "/via/index.html"
+    }
+  ]
+}

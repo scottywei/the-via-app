@@ -8,6 +8,11 @@ export type Theme = {
 };
 
 export const THEMES = {
+  BIOI: {
+    alpha: {c: '#ffffff', t: '#3e3a39'},
+    mod: {c: '#3e3a39', t: '#ffffff'},
+    accent: {c: '#5fe0e0', t: '#3e3a39'},
+  },
   ...{
     // Nord (https://www.nordtheme.com/docs/colors-and-palettes) keycap colorway.
     // Mid-tone Polar Night caps so they stay distinct on both the light and dark UI;

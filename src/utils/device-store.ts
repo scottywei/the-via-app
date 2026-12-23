@@ -34,9 +34,9 @@ const defaultStoreData = {
     disableFastRemap: false,
     ShowSliderValuesMode: 'Slider Only' as const,
     renderMode: '2D' as const,
-    themeMode: 'dark' as const,
+    themeMode: 'light' as const,
     designDefinitionVersion: 'v3' as const,
-    themeName: 'OLIVIA_DARK',
+    themeName: 'BIOI',
     hostKeyboardLayout: 'keymap_us',
     macroEditor: {
       smartOptimizeEnabled: true,
@@ -67,17 +67,16 @@ export async function syncStore(): Promise<DefinitionIndex> {
 
   // TODO: fall back to cache if can't hit endpoint, notify user
   try {
-    // Get hash file
-    //    const hash = await (await fetch('/definitions/hash.json')).json();
     const hash = document.getElementById('definition_hash')?.dataset.hash || '';
 
     if (hash === currentDefinitionIndex.hash) {
       return currentDefinitionIndex;
     }
     // Get definition index file
-    const response = await fetch('/definitions/supported_kbs.json', {
-      cache: 'reload',
-    });
+    const response = await fetch(
+      `${import.meta.env.BASE_URL}definitions/supported_kbs.json`,
+      {cache: 'reload'},
+    );
     const json: KeyboardDefinitionIndex = await response.json();
 
     // TODO: maybe we should just export this shape from keyboards repo
@@ -123,7 +122,7 @@ export const getMissingDefinition = async <
   version: K,
 ): Promise<[DefinitionVersionMap[K], K]> => {
   const vpid = getVendorProductId(device.vendorId, device.productId);
-  const url = `/definitions/${version}/${vpid}.json`;
+  const url = `${import.meta.env.BASE_URL}definitions/${version}/${vpid}.json`;
   const response = await fetch(url);
   const json: DefinitionVersionMap[K] = await response.json();
   let definitions = deviceStore.get('definitions');
@@ -139,7 +138,7 @@ export const getMissingDefinition = async <
     deviceStore.set('definitions', newDefinitions);
   } catch (err) {
     // This is likely due to running out of space, so we clear it
-    localStorage.clear();
+    localStorage.removeItem('via-app-store');
     initDeviceStore();
     definitions = deviceStore.get('definitions');
     deviceStore.set('definitions', {

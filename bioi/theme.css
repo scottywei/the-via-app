@@ -1,0 +1,66 @@
+/* Palette from the BASIC I/O Instruments documentation. */
+html[data-theme-family='bioi'] {
+  --bio-canvas: #5fe0e0;
+  --bio-paper: #fff;
+  --bio-ink: #3e3a39;
+  --bio-text: #4a4644;
+  --bio-tint: #d6f6f6;
+  --bio-hover: #87eaea;
+  --bio-error: #982634;
+  --bio-warning: #744100;
+}
+html[data-theme-family='bioi'][data-theme-mode='dark'] {
+  --bio-canvas: #3e3a39;
+  --bio-paper: #1c1b1a;
+  --bio-ink: #5fe0e0;
+  --bio-text: #f1ebea;
+  --bio-tint: #343231;
+  --bio-hover: #275253;
+  --bio-error: #ffb5bc;
+  --bio-warning: #ffce83;
+}
+html[data-theme-family='bioi'][data-theme-mode] {
+  --color_label: var(--bio-text);
+  --color_label-highlighted: var(--bio-ink);
+  --color_button: var(--bio-text);
+  --border_color_icon: var(--bio-ink);
+  --border_color_cell: var(--bio-ink);
+  --bg_icon: var(--bio-text);
+  --bg_icon-highlighted: var(--bio-ink);
+  --color_icon-highlighted: var(--bio-paper);
+  --color_icon_highlighted: var(--bio-paper);
+  --bg_menu: var(--bio-paper);
+  --bg_submenu-selected: var(--bio-hover);
+  --color_control: var(--bio-tint);
+  --color_control-disabled: var(--bio-tint);
+  --bg_control: var(--bio-tint);
+  --bg_outside-accent: var(--bio-paper);
+  --bg_control_disabled: var(--bio-tint);
+  --bg_control-highlighted: var(--bio-hover);
+  --color_control-highlighted: var(--bio-ink);
+  --color_dark_grey: var(--bio-tint);
+  --color_error: var(--bio-error);
+  --color_warning: var(--bio-warning);
+  --color_icon-top: var(--bio-ink);
+  --color_icon-idle: var(--bio-text);
+  --color_accent: var(--bio-ink);
+  --color_inside-accent: var(--bio-paper);
+  --bg_gradient: linear-gradient(var(--bio-canvas), var(--bio-canvas));
+  --gradient: var(--bg_gradient);
+}
+html[data-theme-family='bioi'] body {
+  background: var(--bio-canvas);
+}
+html[data-theme-family='bioi'] :is(body, h2, a) {
+  color: var(--bio-text);
+}
+html[data-theme-family='bioi'] :is(body, button) {
+  font-family:
+    Inter, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', system-ui,
+    sans-serif;
+  font-weight: 500;
+}
+html[data-theme-family='bioi'] a[aria-current='page'] {
+  color: var(--color_inside-accent);
+  opacity: 1;
+}

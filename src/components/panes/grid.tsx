@@ -179,7 +179,8 @@ export const Row = styled.div<{$selected: boolean}>`
 `;
 
 export const SubmenuRow = styled(Row)`
-  background: ${(props) => (props.$selected ? 'var(--bg_icon)' : 'inherit')};
+  background: ${(props) =>
+    props.$selected ? 'var(--bg_submenu-selected, var(--bg_icon))' : 'inherit'};
   padding: 4px 8px;
   font-weight: 400;
   min-width: min-content;

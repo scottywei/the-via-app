@@ -1,6 +1,8 @@
 import '@webscopeio/react-textarea-autocomplete/style.css';
 import {createRoot} from 'react-dom/client';
 import './app.global.css';
+import '../bioi/theme.css';
+import {Router} from 'wouter';
 import Root from './containers/Root';
 import {updateCSSVariables} from './utils/color-math';
 import {
@@ -33,7 +35,11 @@ const {MODE} = import.meta.env;
 const elem = document.getElementById('root');
 if (elem) {
   const root = createRoot(elem);
-  root.render(<Root />);
+  root.render(
+    <Router base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <Root />
+    </Router>,
+  );
   document.documentElement.dataset['themeMode'] = getThemeModeFromStore();
   updateCSSVariables(getThemeNameFromStore() as keyof typeof THEMES);
 }

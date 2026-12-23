@@ -6,9 +6,8 @@ export const updateCSSVariables = (themeName: keyof typeof THEMES) => {
   const selectedTheme = THEMES[themeName] || THEMES['OLIVIA_DARK'];
   const root = document.documentElement;
 
-  if (isNordTheme(themeName)) {
-    // Nord UI colors (incl. per-mode accent) come from app.global.css
-    root.dataset.themeFamily = 'nord';
+  if (isNordTheme(themeName) || themeName === 'BIOI') {
+    root.dataset.themeFamily = themeName.toLowerCase();
     root.style.removeProperty('--color_accent');
     root.style.removeProperty('--color_inside-accent');
     return;

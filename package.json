@@ -1,6 +1,8 @@
 {
   "license": "GPL-3.0",
   "scripts": {
+    "build:bioi": "node bioi/definitions.mjs && tsc && vite build --base /via/ --outDir dist/via && node bioi/check.mjs",
+    "dev:bioi": "node bioi/definitions.mjs && vite --base /via/",
     "dev": "node scripts/build-definitions.js && vite --force",
     "build": "bun run build:kbs && tsc && vite build",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx}\"",
