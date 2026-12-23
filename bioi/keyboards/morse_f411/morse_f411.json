@@ -1,0 +1,46 @@
+{
+    "name": "BIOI Morse F411 OLED Prototype",
+    "vendorId": "0x4249",
+    "productId": "0x4D31",
+    "matrix": {
+        "rows": 1,
+        "cols": 2
+    },
+    "customKeycodes": [
+        {
+            "name": "Morse single",
+            "title": "Press briefly for DI, hold for DA; decode after a character gap",
+            "shortName": "MKEY"
+        },
+        {
+            "name": "Morse DI",
+            "title": "Add a dot from the DI paddle",
+            "shortName": "DI"
+        },
+        {
+            "name": "Morse DA",
+            "title": "Add a dash from the DA paddle",
+            "shortName": "DA"
+        },
+        {
+            "name": "Morse single manual",
+            "title": "Use MORSE_KEY as a manual single-key input",
+            "shortName": "1KEY"
+        },
+        {
+            "name": "Morse dual semi-auto",
+            "title": "Emit one DI or DA element for each paddle press",
+            "shortName": "SEMI"
+        },
+        {
+            "name": "Morse dual full-auto",
+            "title": "Repeat held paddles at the configured WPM; alternate when both are held",
+            "shortName": "AUTO"
+        }
+    ],
+    "layouts": {
+        "keymap": [
+            ["0,0", "0,1"]
+        ]
+    }
+}

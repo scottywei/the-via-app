@@ -1,0 +1,193 @@
+{
+    "name": "BIOI MANTA 40s rev2",
+    "vendorId": "0xb101",
+    "productId": "0x4d55",
+    "matrix": {
+        "cols": 12,
+        "rows": 6
+    },
+    "customKeycodes": [
+        {
+            "name": "2.4Ghz",
+            "title": "Connect to 2.4Ghz dongle",
+            "shortName": "2.4G"
+        },
+        {
+            "name": "BLE CH1",
+            "title": "Connect to BLE channel 1",
+            "shortName": "BLE1"
+        },
+        {
+            "name": "BLE CH2",
+            "title": "Connect to BLE channel 1",
+            "shortName": "BLE2"
+        },
+        {
+            "name": "BLE CH3",
+            "title": "Connect to BLE channel 1",
+            "shortName": "BLE3"
+        },
+        {
+            "name": "BLE CH4",
+            "title": "Connect to BLE channel 1",
+            "shortName": "BLE4"
+        },
+        {
+            "name": "BLE CH5",
+            "title": "Connect to BLE channel 1",
+            "shortName": "BLE5"
+        },
+        {
+            "name": "BLE Clear",
+            "title": "Connect to BLE channel 1",
+            "shortName": "CLR"
+        },
+        {
+            "name": "BLE Pair",
+            "title": "Connect to BLE channel 1",
+            "shortName": "PAR"
+        },
+        {
+            "name": "B/U Toggle",
+            "title": "Connect to BLE channel 1",
+            "shortName": "TOG"
+        }
+    ],
+    "layouts": {
+        "keymap":[
+            [
+                {
+                  "c": "#aaaaaa"
+                },
+                "0,0",
+                {
+                  "c": "#cccccc"
+                },
+                "0,1",
+                "0,2",
+                "0,3",
+                "0,4",
+                "0,5",
+                "0,6",
+                "0,7",
+                "0,8",
+                "0,9",
+                "0,10",
+                "0,11",
+                {
+                  "c": "#aaaaaa"
+                },
+                "3,10"
+              ],
+              [
+                {
+                  "w": 1.25
+                },
+                "1,0",
+                {
+                  "c": "#cccccc"
+                },
+                "1,1",
+                "1,2",
+                "1,3",
+                "1,4",
+                "1,5",
+                "1,6",
+                "1,7",
+                "1,8",
+                "1,9",
+                "1,10",
+                {
+                  "c": "#777777",
+                  "w": 1.75
+                },
+                "1,11",
+                {
+                  "x": 0.25,
+                  "c": "#cccccc"
+                },
+                "5,5",
+                {
+                  "c": "#aaaaaa"
+                },
+                "5,4",
+                {
+                  "c": "#cccccc"
+                },
+                "4,8"
+              ],
+              [
+                {
+                  "c": "#aaaaaa",
+                  "w": 1.75
+                },
+                "2,0",
+                {
+                  "c": "#cccccc"
+                },
+                "2,1",
+                "2,2",
+                "2,3",
+                "2,4",
+                "2,5",
+                "2,6",
+                "2,7",
+                "2,8",
+                "2,9",
+                "2,10",
+                {
+                  "c": "#aaaaaa",
+                  "w": 1.25
+                },
+                "2,11",
+                {
+                  "x": 0.25
+                },
+                "5,6",
+                "3,11",
+                "4,9"
+              ],
+              [
+                {
+                  "x": 0.5,
+                  "w": 1.25
+                },
+                "3,0",
+                "3,1",
+                {
+                  "w": 1.25
+                },
+                "3,2",
+                {
+                  "w": 2.25
+                },
+                "3,4",
+                {
+                  "w": 2.75
+                },
+                "3,6",
+                {
+                  "w": 1.25
+                },
+                "3,8",
+                {
+                  "w": 1.25
+                },
+                "3,9",
+                {
+                  "x": 1.75,
+                  "c": "#cccccc"
+                },
+                "5,7",
+                {
+                  "c": "#aaaaaa"
+                },
+                "4,11",
+                {
+                  "c": "#cccccc"
+                },
+                "4,10"
+              ]
+        ]
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "name": "BIOI Joy-Con Mouse U585",
+    "vendorId": "0x4249",
+    "productId": "0x4D36",
+    "matrix": {
+        "rows": 1,
+        "cols": 2
+    },
+    "layouts": {
+        "keymap": [
+            ["0,0", "0,1"]
+        ]
+    }
+}

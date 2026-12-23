@@ -1,0 +1,21 @@
+{
+    "name": "BIOI Nanasan",
+    "vendorId": "0x4249",
+    "productId": "0x4D37",
+    "matrix": {"rows": 1, "cols": 2},
+    "customKeycodes": [
+        {
+            "name": "System left control",
+            "title": "Reserved physical control: Morse DI or single key; Mouse left button",
+            "shortName": "SYS L"
+        },
+        {
+            "name": "System right control",
+            "title": "Reserved physical control: Morse DA; Mouse right button",
+            "shortName": "SYS R"
+        }
+    ],
+    "layouts": {
+        "keymap": [["0,0", "0,1"]]
+    }
+}
