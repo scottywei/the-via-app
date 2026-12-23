@@ -10,18 +10,20 @@ npm run build:bioi
 
 开发路径为 /via/。生产构建生成 dist/via，最后运行 bioi/check.mjs 校验资源路径、缓存哈希、设备索引和 BIOI 矩阵。单独复查可运行 `node bioi/check.mjs`。使用 `npm run preview -- --base /via/ --outDir dist/via` 预览。
 
-## 同步上游
+## 日常开发与同步上游
 
-main 只跟踪上游，bioi 保存定制。新克隆的仓库先执行一次 `git remote add upstream https://github.com/the-via/app.git`。在工作区干净时同步并验证。
+日常开发使用 `bioi-develop`，生产发布使用 `bioi`。保留 `main` 跟踪上游。新克隆的仓库先执行一次 `git remote add upstream https://github.com/the-via/app.git`。在工作区干净时同步并验证。
 
 ```sh
 git fetch upstream main
 git switch main
 git merge --ff-only upstream/main
-git switch bioi
+git switch bioi-develop
+git pull --ff-only origin bioi-develop
 git merge main
 npx --yes bun@1.3.14 install --frozen-lockfile
 npm run build:bioi
+git push origin bioi-develop
 ```
 
 主题变量在 theme.css，对应固件仓库 web/src/css/custom.css。Header.tsx 使用 web/static/img/bioi-logo.svg 和 web/static/fonts/agency-fb-bold.ttf 的本地副本。导航栏和设置页共用同一明暗模式。启动时固定使用 BIOI 键帽和 2D 渲染，忽略早期版本保存的主题和渲染模式。两个站点分别保存明暗偏好。
