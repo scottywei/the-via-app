@@ -1,66 +1,235 @@
-/* Palette from the BASIC I/O Instruments documentation. */
+/* Mirrors web/src/css/custom.css and the navbar on bioi.io.
+   In dark mode the canvas and foreground swap roles, just as on the site. */
+@font-face {
+  font-family: 'Bioi Agency';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./agency-fb-bold.ttf') format('truetype');
+}
+
 html[data-theme-family='bioi'] {
-  --bio-canvas: #5fe0e0;
+  --bio-cyan: #5fe0e0;
+  --bio-cyan-strong: #4cd6d6;
+  --bio-cyan-soft: #87eaea;
+  --bio-cyan-tint: #d6f6f6;
+  --bio-black: #3e3a39;
+  --bio-ink: #4a4644;
   --bio-paper: #fff;
-  --bio-ink: #3e3a39;
-  --bio-text: #4a4644;
-  --bio-tint: #d6f6f6;
-  --bio-hover: #87eaea;
+  --bio-on-cyan: #fff;
   --bio-error: #982634;
   --bio-warning: #744100;
 }
 html[data-theme-family='bioi'][data-theme-mode='dark'] {
-  --bio-canvas: #3e3a39;
+  --bio-cyan: #3e3a39;
+  --bio-black: #5fe0e0;
+  --bio-cyan-soft: #9af0f0;
+  --bio-cyan-tint: rgba(95, 224, 224, 0.1);
+  --bio-ink: #e8e6e4;
   --bio-paper: #1c1b1a;
-  --bio-ink: #5fe0e0;
-  --bio-text: #f1ebea;
-  --bio-tint: #343231;
-  --bio-hover: #275253;
+  --bio-on-cyan: #2e2b2a;
   --bio-error: #ffb5bc;
   --bio-warning: #ffce83;
 }
 html[data-theme-family='bioi'][data-theme-mode] {
-  --color_label: var(--bio-text);
-  --color_label-highlighted: var(--bio-ink);
-  --color_button: var(--bio-text);
-  --border_color_icon: var(--bio-ink);
-  --border_color_cell: var(--bio-ink);
-  --bg_icon: var(--bio-text);
-  --bg_icon-highlighted: var(--bio-ink);
-  --color_icon-highlighted: var(--bio-paper);
-  --color_icon_highlighted: var(--bio-paper);
+  --color_label: var(--bio-ink);
+  --color_label-highlighted: var(--bio-black);
+  --color_button: var(--bio-ink);
+  --border_color_icon: var(--bio-black);
+  --border_color_cell: var(--bio-black);
+  --bg_icon: var(--bio-ink);
+  --bg_icon-highlighted: var(--bio-black);
+  --color_icon-highlighted: var(--bio-on-cyan);
+  --color_icon_highlighted: var(--bio-on-cyan);
   --bg_menu: var(--bio-paper);
-  --bg_submenu-selected: var(--bio-hover);
-  --color_control: var(--bio-tint);
-  --color_control-disabled: var(--bio-tint);
-  --bg_control: var(--bio-tint);
+  --bg_submenu-selected: var(--bio-cyan-tint);
+  --color_control: var(--bio-paper);
+  --color_control-disabled: var(--bio-cyan-tint);
+  --bg_control: var(--bio-cyan-tint);
   --bg_outside-accent: var(--bio-paper);
-  --bg_control_disabled: var(--bio-tint);
-  --bg_control-highlighted: var(--bio-hover);
-  --color_control-highlighted: var(--bio-ink);
-  --color_dark_grey: var(--bio-tint);
+  --bg_control_disabled: var(--bio-cyan-tint);
+  --bg_control-highlighted: var(--bio-cyan-soft);
+  --color_control-highlighted: var(--bio-on-cyan);
+  --color_dark_grey: var(--bio-cyan-tint);
   --color_error: var(--bio-error);
   --color_warning: var(--bio-warning);
-  --color_icon-top: var(--bio-ink);
-  --color_icon-idle: var(--bio-text);
-  --color_accent: var(--bio-ink);
-  --color_inside-accent: var(--bio-paper);
-  --bg_gradient: linear-gradient(var(--bio-canvas), var(--bio-canvas));
-  --gradient: var(--bg_gradient);
+  --color_icon-top: var(--bio-black);
+  --color_icon-idle: var(--bio-ink);
+  --color_accent: var(--bio-black);
+  --color_inside-accent: var(--bio-on-cyan);
+  --bg_gradient: var(--bio-cyan);
+  --gradient: var(--bio-cyan);
+  --box-shadow-keyboard: inset 0 0 0 3px var(--bio-black);
+}
+
+html[data-theme-family='bioi'] :is(body, .via-keyboard-bg) {
+  background: var(--bio-cyan);
 }
 html[data-theme-family='bioi'] body {
-  background: var(--bio-canvas);
+  color: var(--bio-ink);
 }
-html[data-theme-family='bioi'] :is(body, h2, a) {
-  color: var(--bio-text);
+html[data-theme-family='bioi'] :is(h2, a) {
+  color: var(--bio-black);
+  opacity: 1;
 }
 html[data-theme-family='bioi'] :is(body, button) {
   font-family:
-    Inter, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', system-ui,
+    Inter,
+    'SF Pro Text',
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    'Noto Sans SC',
+    'Noto Sans CJK SC',
+    system-ui,
+    -apple-system,
+    'Helvetica Neue',
+    Arial,
     sans-serif;
   font-weight: 500;
 }
-html[data-theme-family='bioi'] a[aria-current='page'] {
-  color: var(--color_inside-accent);
-  opacity: 1;
+
+/* Keep the navbar independent of the white/black paper used by menus. */
+html[data-theme-family='bioi'] .via-navbar {
+  background: var(--bio-black);
+  --color_icon-top: var(--bio-on-cyan);
+  flex-shrink: 0;
+}
+html[data-theme-family='bioi'] .via-navbar a {
+  color: var(--bio-on-cyan);
+}
+html[data-theme-family='bioi']
+  .via-navbar
+  :is(a[aria-current='page'], a:not(.bioi-brand):hover, .bioi-mode:hover) {
+  background: var(--bio-cyan);
+  color: var(--bio-black);
+}
+html[data-theme-family='bioi'] .via-navbar a:hover > span {
+  color: inherit;
+}
+html[data-theme-family='bioi'] .via-navbar a.bioi-brand:hover {
+  color: var(--bio-cyan);
+}
+.bioi-brand {
+  position: absolute;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    700 18px 'Bioi Agency',
+    sans-serif;
+}
+.bioi-brand::before {
+  content: '';
+  width: 48px;
+  height: 26px;
+  background: currentColor;
+  mask: url('./bioi-logo.svg') center / contain no-repeat;
+}
+.bioi-mode {
+  position: absolute;
+  right: 255px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bio-on-cyan);
+  font-size: 18px;
+  cursor: pointer;
+}
+html[data-theme-family='bioi'] .via-navbar :focus-visible {
+  outline: 2px solid var(--bio-on-cyan);
+  outline-offset: 2px;
+}
+@media (max-width: 1080px) {
+  .bioi-brand span {
+    display: none;
+  }
+  html[data-theme-family='bioi'] .via-navbar {
+    box-sizing: border-box;
+    height: 50px;
+    padding-inline: 86px 300px;
+    column-gap: 6px;
+  }
+}
+@media (max-width: 760px) {
+  html[data-theme-family='bioi'] .via-navbar {
+    padding-inline: 8px;
+    justify-content: flex-start;
+    gap: 2px;
+  }
+  html[data-theme-family='bioi'] .via-navbar > * {
+    position: relative;
+    inset: auto;
+    flex-shrink: 0;
+  }
+  html[data-theme-family='bioi'] .via-navbar > span {
+    gap: 0;
+  }
+  .bioi-mode {
+    order: 1;
+  }
+  .bioi-brand {
+    margin-right: auto;
+  }
+  .bioi-brand::before {
+    width: 32px;
+  }
+}
+@media (max-width: 580px) {
+  html[data-theme-family='bioi'] .via-navbar {
+    justify-content: space-evenly;
+    gap: 0;
+    padding-inline: 0;
+  }
+  html[data-theme-family='bioi']
+    .via-navbar
+    > :is(a, [role='link']):not(.bioi-brand),
+  html[data-theme-family='bioi'] .via-navbar > span a span:not(.tooltip),
+  html[data-theme-family='bioi'] .via-navbar > div > span {
+    width: 30px;
+  }
+  html[data-theme-family='bioi'] .via-navbar svg {
+    max-width: 22px;
+  }
+  .bioi-brand {
+    margin-right: 0;
+  }
+}
+
+/* Same secondary action as the homepage hero. */
+html[data-theme-family='bioi'] .via-authorize {
+  height: 44px;
+  line-height: 1.4;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 6px;
+  padding: 0 16px;
+  background: var(--bio-paper);
+  color: var(--bio-black);
+  border: 1.5px solid var(--bio-black);
+}
+html[data-theme-family='bioi'] .via-authorize:is(:hover, :focus-visible) {
+  filter: none;
+  background: var(--bio-black);
+  color: var(--bio-on-cyan);
+}
+
+html[data-theme-family='bioi'] .via-loader {
+  --size: min(34vh, 54vw, 320px);
+  width: var(--size);
+  height: var(--size);
+  background: var(--bio-black);
+}
+html[data-theme-family='bioi'] .via-loader > div {
+  max-width: 66.67%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-family='bioi'] .via-loader {
+    animation: none;
+  }
 }

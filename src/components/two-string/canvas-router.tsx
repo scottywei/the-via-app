@@ -123,6 +123,7 @@ export const CanvasRouter = () => {
         {hideCanvasScene ? null : (
           <>
             <KeyboardBG
+              className="via-keyboard-bg"
               onClick={terrainOnClick}
               $color={accentColor}
               $visible={!hideTerrainBG}

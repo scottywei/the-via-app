@@ -248,6 +248,7 @@ export default function ChippyLoader(props: Props) {
   return (
     <LoaderContainer>
       <CircleContainer
+        className="via-loader"
         $progress={props.progress}
         $progressColor={getDarkenedColor(selectedTheme.accent.c, 0.9)}
         $containerHeight={containerHeight}

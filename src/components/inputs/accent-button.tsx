@@ -37,7 +37,9 @@ export const AccentButton = styled(AccentButtonBase)`
     filter: brightness(0.7);
   }
 `;
-export const AccentButtonLarge = styled(AccentButton)`
+export const AccentButtonLarge = styled(AccentButton).attrs({
+  className: 'via-authorize',
+})`
   font-size: 24px;
   line-height: 60px;
   height: 60px;

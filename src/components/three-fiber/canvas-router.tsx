@@ -29,6 +29,7 @@ import {
 import {
   getDesignDefinitionVersion,
   getSelectedTheme,
+  getThemeName,
 } from 'src/store/settingsSlice';
 import {OVERRIDE_HID_CHECK} from 'src/utils/override';
 import {useSize} from 'src/utils/use-size';
@@ -51,6 +52,7 @@ const KeyboardBG: React.FC<{
   visible: boolean;
 }> = React.memo((props) => {
   const {onClick, visible, color} = props;
+  const usePageBackground = useAppSelector(getThemeName) === 'BIOI';
   return (
     <mesh
       receiveShadow
@@ -60,7 +62,11 @@ const KeyboardBG: React.FC<{
       visible={visible}
     >
       <planeGeometry args={[100, 100]} />
-      <meshStandardMaterial color={color} />
+      {usePageBackground ? (
+        <shadowMaterial transparent opacity={0.25} />
+      ) : (
+        <meshStandardMaterial color={color} />
+      )}
     </mesh>
   );
 }, shallowEqual);

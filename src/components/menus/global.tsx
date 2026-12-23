@@ -15,6 +15,7 @@ import {ErrorLink, ErrorsPaneConfig} from '../panes/errors';
 import {ExternalLinks} from './external-links';
 import {useTranslation} from 'react-i18next';
 import {LanguageSelect} from './language-select';
+import {BioiHeader} from '../../../bioi/Header';
 
 const Container = styled.div`
   width: 100vw;
@@ -92,7 +93,8 @@ export const UnconnectedGlobalMenu = ({
 
   return (
     <React.Fragment>
-      <GlobalContainer>
+      <GlobalContainer className="via-navbar">
+        <BioiHeader />
         <ErrorLink disabled={firmwareLocked} />
         {Panes}
         <LanguageSelect />
