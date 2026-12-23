@@ -1,0 +1,7 @@
+.env*
+output/
+dist/
+public/definitions/
+node_modules/
+.vscode/
+.github/

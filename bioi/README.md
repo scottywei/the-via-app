@@ -38,15 +38,21 @@ G60 Bluefruit、DuoChord 分别使用全布局版本。精简版与同系列全�
 
 ## 发布
 
-将 bioi 分支作为独立 Vercel 项目的生产分支，使用 Node.js 24 和根目录 vercel.json。先验证该项目的稳定生产域名能打开 /via、/via/settings 和 /via/definitions/supported_kbs.json。
+生产站 https://bioi.io/via 由独立 Vercel 项目 bioi-via 提供，稳定域名为 https://bioi-via.vercel.app 。当前通过 CLI 从 bioi 分支部署，推送 GitHub 不会自动上线。首次云端构建使用项目默认的 Node.js 26，本地验证使用 Node.js 24。
 
-在持有 bioi.io 的主站项目增加以下两条外部 rewrite，保留主站其他路由。将 VIA_HOST 换成已经验证且归自己控制的稳定生产域名。不要把 bioi.io 整个域名转给 VIA 项目。
+在仓库根目录确认分支和工作区内容。首次在新电脑部署时，先使用有权限的账号登录并关联 bioi-via。部署命令会上传本地工作区，排除 .vercelignore 中列出的内容。
 
-```json
-[
-  {"source": "/via", "destination": "https://VIA_HOST/via"},
-  {"source": "/via/:path*", "destination": "https://VIA_HOST/via/:path*"}
-]
+```sh
+git status -sb
+npx vercel link --yes --scope scott-wei-s-projects --project bioi-via
+npx vercel deploy --prod --scope scott-wei-s-projects
 ```
 
-主站上线后复查根路径、/via、/via/test、/via/settings 和定义 JSON。回滚时移除主站这两条规则，或将 VIA 项目回滚至之前的生产部署。
+主站 bioi.io 的 Vercel 项目路由已配置以下两条外部重写。常规更新只需部署 bioi-via，无需重新发布主站或变更 DNS。可用 `npx vercel routes list --production --expand -p bioi.io` 核对线上规则。
+
+| 名称 | 匹配方式 | 来源 | 目标 |
+| --- | --- | --- | --- |
+| BIOI VIA entry | 精确 | `/via` | `https://bioi-via.vercel.app/via` |
+| BIOI VIA pages and assets | 正则 | `^/via/(.*)$` | `https://bioi-via.vercel.app/via/$1` |
+
+保留正则捕获和 $1 替换。在项目级路由中使用 /via/:path* 作为目标会导致资源返回 404。发布后复查主站根路径、/via、/via/、/via/test、/via/settings 和 /via/definitions/supported_kbs.json。应用回滚只需恢复 bioi-via 之前的生产部署。
