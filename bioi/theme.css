@@ -8,6 +8,7 @@
 }
 
 html[data-theme-family='bioi'] {
+  font-size: 14.5px;
   --bio-cyan: #5fe0e0;
   --bio-cyan-strong: #4cd6d6;
   --bio-cyan-soft: #87eaea;
@@ -72,7 +73,7 @@ html[data-theme-family='bioi'] :is(h2, a) {
   color: var(--bio-black);
   opacity: 1;
 }
-html[data-theme-family='bioi'] :is(body, button) {
+html[data-theme-family='bioi'] :is(body, button, input, select, textarea) {
   font-family:
     Inter,
     'SF Pro Text',
@@ -86,7 +87,7 @@ html[data-theme-family='bioi'] :is(body, button) {
     'Helvetica Neue',
     Arial,
     sans-serif;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* Keep the navbar independent of the white/black paper used by menus. */
@@ -100,7 +101,7 @@ html[data-theme-family='bioi'] .via-navbar a {
 }
 html[data-theme-family='bioi']
   .via-navbar
-  :is(a[aria-current='page'], a:not(.bioi-brand):hover, .bioi-mode:hover) {
+  :is(a[aria-current='page'], a:not(.bioi-brand):hover, .bioi-toolbar-button:hover) {
   background: var(--bio-cyan);
   color: var(--bio-black);
 }
@@ -117,7 +118,7 @@ html[data-theme-family='bioi'] .via-navbar a.bioi-brand:hover {
   align-items: center;
   gap: 8px;
   font:
-    700 18px 'Bioi Agency',
+    700 1.25rem 'Bioi Agency',
     sans-serif;
 }
 .bioi-brand::before {
@@ -130,6 +131,9 @@ html[data-theme-family='bioi'] .via-navbar a.bioi-brand:hover {
 .bioi-mode {
   position: absolute;
   right: 16px;
+}
+.bioi-toolbar-button {
+  padding: 0;
   display: grid;
   place-items: center;
   width: 32px;
@@ -216,7 +220,7 @@ html[data-theme-family='bioi'] .via-button {
   color: white;
   border: 1px solid var(--bio-black);
   border-radius: 6px;
-  font-size: 16px;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.35;
   box-shadow: none;
@@ -224,7 +228,7 @@ html[data-theme-family='bioi'] .via-button {
 html[data-theme-family='bioi'] .via-authorize {
   height: 44px;
   padding: 0 20px;
-  font-size: 17px;
+  font-size: 1.175rem;
 }
 html[data-theme-family='bioi'] .via-button:is(:hover, :focus-visible) {
   filter: none;
@@ -286,3 +290,17 @@ html[data-theme-family='bioi'] :is(.via-keycode, .via-icon-action):hover {
   color: #5fe0e0;
   transform: none;
 }
+
+html[data-theme-family='bioi'] .bioi-toolbar-button svg {
+  width: 22px;
+  height: 22px;
+}
+html[data-theme-family='bioi'] .via-select {
+  font-size: 1rem;
+}
+html[data-theme-family='bioi'] .tooltip > div:first-child {
+  font-family: inherit !important;
+  font-size: 0.92rem !important;
+}
+html[data-theme-family='bioi'] h2 {font-size:1.55rem}
+html[data-theme-family='bioi'] p {font-size:1rem;line-height:1.7}

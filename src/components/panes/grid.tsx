@@ -117,7 +117,7 @@ export const ControlRow = styled.div`
   width: 100%;
   max-width: 960px;
   border-bottom: 1px solid var(--border_color_cell);
-  font-size: 20px;
+  font-size: 1rem;
   justify-content: space-between;
   display: flex;
   line-height: 50px;
@@ -137,7 +137,7 @@ export const Label = styled.label`
 `;
 
 export const SubLabel = styled(Label)`
-  font-size: 18px;
+  font-size: 0.92rem;
   font-style: italic;
   font-weight: 400;
 `;
@@ -152,7 +152,7 @@ export const Row = styled.div<{$selected: boolean}>`
   cursor: pointer;
   white-space: nowrap;
   margin-bottom: 15px;
-  font-size: 20px;
+  font-size: 1rem;
   line-height: 20px;
   text-transform: uppercase;
   color: ${(props) => getIconColor(props.$selected).style.color};

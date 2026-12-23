@@ -27,7 +27,7 @@ export function BioiHeader() {
       )}
       <button
         type="button"
-        className="bioi-mode"
+        className="bioi-toolbar-button bioi-mode"
         aria-label={t('Light Mode')}
         aria-pressed={light}
         title={t('Light Mode')}

@@ -55,6 +55,10 @@ const defaultStoreData = {
 
 function initDeviceStore() {
   deviceStore = new Store(defaultStoreData);
+  // Older previews allowed overriding the BIOI theme and renderer.
+  const settings = deviceStore.get('settings');
+  settings.themeName = defaultStoreData.settings.themeName;
+  settings.renderMode = defaultStoreData.settings.renderMode;
 }
 
 initDeviceStore();

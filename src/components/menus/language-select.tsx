@@ -1,6 +1,5 @@
 import {FC, useMemo, useState} from 'react';
 import {faLanguage} from '@fortawesome/free-solid-svg-icons';
-import {CategoryIconContainer} from '../panes/grid';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import styled from 'styled-components';
 import {useTranslation} from 'react-i18next';
@@ -8,7 +7,7 @@ import {useTranslation} from 'react-i18next';
 const Container = styled.div`
   position: absolute;
   right: 58px;
-  font-size: 18px;
+  display: flex;
 `;
 
 const LanguageList = styled.ul<{$show: boolean}>`
@@ -48,8 +47,7 @@ const LanugaeButton = styled.button<{$selected?: boolean}>`
       : 'var(--color_label-highlighted)'};
   cursor: pointer;
   text-align: left;
-  font-size: 14px;
-  text-transform: uppercase;
+  font-size: 1rem;
   padding: 5px 10px;
   &:hover {
     border: none;
@@ -101,7 +99,7 @@ const LanguageSelectors: React.FC<{
   return (
     <>
       {props.show && <ClickCover onClick={props.onClickOut} />}
-      <LanguageList className="via-language-list" $show={props.show}>
+      <LanguageList className="via-language-list" $show={props.show} hidden={!props.show}>
         {langs.map(({lang, code}) => {
           return (
             <LanugaeButton
@@ -119,16 +117,19 @@ const LanguageSelectors: React.FC<{
 };
 
 export const LanguageSelect: FC = () => {
+  const {i18n} = useTranslation();
   const [showList, setShowList] = useState(false);
   return (
     <Container>
-      <CategoryIconContainer>
-        <FontAwesomeIcon
-          size={'xl'}
-          icon={faLanguage}
-          onClick={() => setShowList(true)}
-        />
-      </CategoryIconContainer>
+      <button
+        type="button"
+        className="bioi-toolbar-button"
+        aria-label={i18n.resolvedLanguage === 'zh' ? '切换语言' : 'Language'}
+        aria-expanded={showList}
+        onClick={() => setShowList(!showList)}
+      >
+        <FontAwesomeIcon icon={faLanguage} />
+      </button>
       <LanguageSelectors
         show={showList}
         onClickOut={() => setShowList(false)}

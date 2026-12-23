@@ -24,7 +24,7 @@ npx --yes bun@1.3.14 install --frozen-lockfile
 npm run build:bioi
 ```
 
-主题变量在 theme.css，对应固件仓库 web/src/css/custom.css。Header.tsx 使用 web/static/img/bioi-logo.svg 和 web/static/fonts/agency-fb-bold.ttf 的本地副本。导航栏和设置页共用同一明暗模式，选择其他键帽主题会恢复 VIA 界面。两个站点分别保存明暗偏好。
+主题变量在 theme.css，对应固件仓库 web/src/css/custom.css。Header.tsx 使用 web/static/img/bioi-logo.svg 和 web/static/fonts/agency-fb-bold.ttf 的本地副本。导航栏和设置页共用同一明暗模式。启动时固定使用 BIOI 键帽和 2D 渲染，忽略早期版本保存的主题和渲染模式。两个站点分别保存明暗偏好。
 
 合并上游后检查 src/index.tsx 的样式和路由、src/utils 下的主题注册与定义加载、manifest 的相对图标路径，以及导航、授权按钮、加载动画、子菜单和 2D/3D 键盘背景的主题接入点。检查上游是否新增路由、协议版本或定义字段。
 

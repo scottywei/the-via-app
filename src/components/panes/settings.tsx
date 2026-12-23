@@ -28,14 +28,9 @@ import {
   updateShowSliderValuesMode,
   getThemeMode,
   toggleThemeMode,
-  getThemeName,
-  updateThemeName,
-  getRenderMode,
-  updateRenderMode,
   setShowDesignTabConfirmationNotice,
 } from 'src/store/settingsSlice';
 import {AccentSelect} from '../inputs/accent-select';
-import {THEMES} from 'src/utils/themes';
 import {MenuContainer} from './configure-panes/custom/menu-generator';
 import {MenuTooltip} from '../inputs/tooltip';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
@@ -60,7 +55,8 @@ const DiagnosticContainer = styled(Container)`
 
 const SettingsErrorMessage = styled(ErrorMessage)`
   margin: 0;
-  font-style: italic;
+  font-size: 1rem;
+  color: var(--color_error);
 `;
 
 export const Settings = () => {
@@ -75,8 +71,6 @@ export const Settings = () => {
   const disableFastRemap = useAppSelector(getDisableFastRemap);
   const ShowSliderValuesMode = useAppSelector(getShowSliderValuesMode);
   const themeMode = useAppSelector(getThemeMode);
-  const themeName = useAppSelector(getThemeName);
-  const renderMode = useAppSelector(getRenderMode);
   const selectedDevice = useAppSelector(getSelectedConnectedDevice);
 
   const [showDiagnostics, setShowDiagnostics] = useState(false);
@@ -88,14 +82,6 @@ export const Settings = () => {
       dispatch(setShowDesignTabConfirmationNotice(false));
     }
   }, [dispatch, showDesignTabConfirmationNotice]);
-
-  const themeSelectOptions = Object.keys(THEMES).map((k) => ({
-    label: t(k.replaceAll('_', ' ')),
-    value: k,
-  }));
-  const themeDefaultValue = themeSelectOptions.find(
-    (opt) => opt.value === themeName,
-  );
 
   const ShowSliderModeOptions = webGLIsAvailable
     ? [
@@ -117,21 +103,6 @@ export const Settings = () => {
     (opt) => opt.value === ShowSliderValuesMode,
   );
 
-  const renderModeOptions = webGLIsAvailable
-    ? [
-        {
-          label: t('2D'),
-          value: '2D',
-        },
-        {
-          label: t('3D'),
-          value: '3D',
-        },
-      ]
-    : [{label: t('2D'), value: '2D'}];
-  const renderModeDefaultValue = renderModeOptions.find(
-    (opt) => opt.value === renderMode,
-  );
   return (
     <Pane>
       <Grid style={{overflow: 'hidden'}}>
@@ -201,30 +172,6 @@ export const Settings = () => {
                 <AccentSlider
                   onChange={() => dispatch(toggleThemeMode())}
                   isChecked={themeMode === 'light'}
-                />
-              </Detail>
-            </ControlRow>
-            <ControlRow>
-              <Label>{t('Keycap Theme')}</Label>
-              <Detail>
-                <AccentSelect
-                  defaultValue={themeDefaultValue}
-                  options={themeSelectOptions}
-                  onChange={(option: any) => {
-                    option && dispatch(updateThemeName(option.value));
-                  }}
-                />
-              </Detail>
-            </ControlRow>
-            <ControlRow>
-              <Label>{t('Render Mode')}</Label>
-              <Detail>
-                <AccentSelect
-                  defaultValue={renderModeDefaultValue}
-                  options={renderModeOptions}
-                  onChange={(option: any) => {
-                    option && dispatch(updateRenderMode(option.value));
-                  }}
                 />
               </Detail>
             </ControlRow>
