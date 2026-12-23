@@ -17,6 +17,10 @@ html[data-theme-family='bioi'] {
   --bio-ink: #4a4644;
   --bio-paper: #fff;
   --bio-button: #3e3a39;
+  --bio-button-text: #fff;
+  --bio-button-border: var(--bio-black);
+  --bio-option-selected: #5fe0e0;
+  --bio-option-text: #302e2d;
   --bio-on-cyan: #fff;
   --bio-error: #982634;
   --bio-warning: #744100;
@@ -29,6 +33,10 @@ html[data-theme-family='bioi'][data-theme-mode='dark'] {
   --bio-ink: #e8e6e4;
   --bio-paper: #1c1b1a;
   --bio-button: #1c1b1a;
+  --bio-button-text: var(--bio-black);
+  --bio-button-border: transparent;
+  --bio-option-selected: #284746;
+  --bio-option-text: var(--bio-button-text);
   --bio-on-cyan: #2e2b2a;
   --bio-error: #ffb5bc;
   --bio-warning: #ffce83;
@@ -136,10 +144,10 @@ html[data-theme-family='bioi'] .via-navbar a.bioi-brand:hover {
   padding: 0;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 35px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 10px;
   background: transparent;
   color: var(--bio-on-cyan, var(--color_label-highlighted));
   font-size: 18px;
@@ -171,15 +179,56 @@ html[data-theme-family='bioi'] .via-navbar :focus-visible {
 }
 .via-wait {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   color: var(--color_accent);
-  font-size: 52px;
 }
-.via-wait span {
-  font: 700 32px/1 monospace;
-  letter-spacing: 4px;
-  padding-left: 4px;
+.via-hourglass {
+  width: 60px;
+  height: 75px;
+  --cycle: 3.2s;
+  animation: hourglass-flip var(--cycle) infinite;
+}
+.sand-source {
+  transform-origin: 24px 28px;
+  animation: sand-drain var(--cycle) linear infinite;
+}
+.sand-pile {
+  transform-origin: 24px 50px;
+  animation: sand-fill var(--cycle) linear infinite;
+}
+.sand-stream {
+  animation: sand-flow 0.16s linear infinite, sand-visibility var(--cycle) linear infinite;
+}
+/* The filled lower chamber matches the upper one after the half-turn. */
+@keyframes hourglass-flip {
+  0%, 78% { transform: rotate(0); }
+  98%, 100% { transform: rotate(180deg); }
+}
+@keyframes sand-drain {
+  0%, 3% { transform: scale(1); }
+  21% { transform: scale(0.87); }
+  39% { transform: scale(0.71); }
+  57% { transform: scale(0.5); }
+  70% { transform: scale(0.26); }
+  74%, 100% { transform: scale(0); }
+}
+@keyframes sand-fill {
+  0%, 6% { transform: scale(0); }
+  10% { transform: scale(0.26); }
+  23% { transform: scale(0.5); }
+  41% { transform: scale(0.71); }
+  59% { transform: scale(0.87); }
+  76%, 100% { transform: scale(1); }
+}
+@keyframes sand-flow {
+  to { stroke-dashoffset: -4; }
+}
+@keyframes sand-visibility {
+  0%, 2%, 76%, 100% { opacity: 0; }
+  5%, 73% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .via-hourglass, .via-hourglass path { animation: none; }
+  .sand-source, .sand-pile { transform: scale(0.71); }
 }
 .via-wait-label {
   position: absolute;
@@ -195,15 +244,27 @@ html[data-theme-family='bioi'] .via-menu-cell {
 html[data-theme-family='bioi'] :is(.via-select, .via-language-list) {
   --bg_menu: var(--bio-button);
   --bg_control: #595553;
-  --color_accent: white;
-  --color_inside-accent: #302e2d;
-  --bg_icon-highlighted: #5fe0e0;
-  --color_icon_highlighted: #302e2d;
-  --color_label-highlighted: white;
-  --color_control-highlighted: #302e2d;
+  --color_accent: var(--bio-button-text);
+  --color_inside-accent: var(--bio-option-text);
+  --bg_icon-highlighted: var(--bio-option-selected);
+  --color_icon_highlighted: var(--bio-option-text);
+  --color_label-highlighted: var(--bio-button-text);
+  --color_control-highlighted: var(--bio-option-text);
 }
 html[data-theme-family='bioi'] .via-select > div:has(input) {
-  border-color: var(--bio-black);
+  border-color: var(--bio-button-border);
+}
+html[data-theme-family='bioi'][data-theme-mode='dark'] .via-language-list {
+  border-color: transparent;
+}
+html[data-theme-family='bioi'][data-theme-mode='dark']
+  :is(.via-button, .via-icon-action):focus-visible {
+  outline: 2px solid var(--bio-ink);
+  outline-offset: 2px;
+}
+html[data-theme-family='bioi'][data-theme-mode='dark']
+  .via-select > div:has(input:focus) {
+  --bg_menu: var(--bio-option-selected);
 }
 html[data-theme-family='bioi'] .via-select [role='listbox'] {
   padding: 4px;
@@ -212,13 +273,13 @@ html[data-theme-family='bioi'] .via-select [role='listbox'] {
 html[data-theme-family='bioi']
   .via-select
   [role='option'][aria-selected='true'] {
-  background: #5fe0e0;
-  color: #302e2d;
+  background: var(--bio-option-selected);
+  color: var(--bio-option-text);
 }
 html[data-theme-family='bioi'] .via-button {
   background: var(--bio-button);
-  color: white;
-  border: 1px solid var(--bio-black);
+  color: var(--bio-button-text);
+  border: 1px solid var(--bio-button-border);
   border-radius: 6px;
   font-size: 0.875rem;
   font-weight: 600;
@@ -245,22 +306,24 @@ html[data-theme-family='bioi'] .via-case > div {
   --box-shadow-keyboard: none;
 }
 html[data-theme-family='bioi'] .via-case > div:first-child {
-  outline: 3px solid var(--bio-black);
-  outline-offset: -3px;
+  outline: 1px solid var(--bio-black);
+  outline-offset: -1px;
 }
 html[data-theme-family='bioi'] .via-key {
-  padding: 0;
+  /* Inset each face by 1px without moving the key or its hit area. */
+  padding: 1px;
+  background: transparent !important;
   box-shadow: none;
-  outline: 1.5px solid var(--bio-black);
-  outline-offset: -1px;
 }
 html[data-theme-family='bioi'] .via-key > div:has(canvas) {
   display: grid;
   place-items: center;
-  box-shadow: none;
+  border-radius: 7px !important;
+  box-shadow: inset 0 0 0 2px var(--bio-black);
 }
 html[data-theme-family='bioi'] .via-key > div:not(:has(canvas)) {
-  border-radius: 4px;
+  inset: 1px;
+  border-radius: 7px;
 }
 
 html[data-theme-family='bioi'] .via-combo-key > div {
@@ -269,15 +332,16 @@ html[data-theme-family='bioi'] .via-combo-key > div {
 html[data-theme-family='bioi'] .via-combo-key {
   --flat-key: var(--key-face);
 }
-html[data-theme-family='bioi'][data-theme-mode='dark'] .via-case > div {
-  background: var(--bio-paper);
+html[data-theme-family='bioi'][data-theme-mode='dark']
+  .via-key[data-key-color='#ffffff' i] > div:has(canvas) {
+  box-shadow: none;
 }
 html[data-theme-family='bioi'] :is(.via-keycode, .via-icon-action) {
   background: var(--bio-button);
-  color: white;
-  --color_button: white;
+  color: var(--bio-button-text);
+  --color_button: var(--bio-button-text);
   box-shadow: none;
-  border-color: var(--bio-black);
+  border-color: var(--bio-button-border);
 }
 html[data-theme-family='bioi'] .via-icon-action svg {
   color: inherit;
@@ -294,6 +358,9 @@ html[data-theme-family='bioi'] :is(.via-keycode, .via-icon-action):hover {
 html[data-theme-family='bioi'] .bioi-toolbar-button svg {
   width: 22px;
   height: 22px;
+}
+html[data-theme-family='bioi'] .bioi-toolbar-button .fa-language {
+  width: 26px;
 }
 html[data-theme-family='bioi'] .via-select {
   font-size: 1rem;

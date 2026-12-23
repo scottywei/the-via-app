@@ -375,6 +375,7 @@ export const Keycap: React.FC<TwoStringKeycapProps> = React.memo((props) => {
       >
         <GlowContainer
           className="via-key"
+          data-key-color={color.c}
           $selected={selected}
           style={{
             animation: disabled

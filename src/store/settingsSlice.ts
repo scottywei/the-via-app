@@ -180,9 +180,17 @@ export const getRenderMode = (state: RootState) =>
   webGLIsAvailable ? state.settings.renderMode : '2D';
 export const getThemeMode = (state: RootState) => state.settings.themeMode;
 export const getThemeName = (state: RootState) => state.settings.themeName;
-export const getSelectedTheme = createSelector(getThemeName, (themeName) => {
-  return THEMES[themeName as keyof typeof THEMES];
-});
+export const getSelectedTheme = createSelector(
+  getThemeName,
+  getThemeMode,
+  (themeName, mode) => {
+    const theme = THEMES[themeName as keyof typeof THEMES];
+    if (themeName === 'BIOI' && mode === 'dark') {
+      return {...theme, mod: {...theme.mod, t: theme.accent.c}};
+    }
+    return theme;
+  },
+);
 
 export const getSelectedSRGBTheme = createSelector(
   getSelectedTheme,

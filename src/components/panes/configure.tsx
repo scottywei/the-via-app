@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import {faPlus, faHourglassHalf} from '@fortawesome/free-solid-svg-icons';
+import {faPlus} from '@fortawesome/free-solid-svg-icons';
 import styled from 'styled-components';
 
 import LoadingText from '../loading-text';
@@ -212,8 +212,22 @@ const Loader: React.FC<{
   return (
     <LoaderPane>
       <div className="via-wait" role="status">
-        <FontAwesomeIcon icon={faHourglassHalf} />
-        <span aria-hidden="true">...</span>
+        <svg className="via-hourglass" viewBox="0 0 48 60" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            d="M13 5H35C41 5 43 10 39 15L29 27Q26.5 30 29 33
+               L39 45C43 50 41 55 35 55H13C7 55 5 50 9 45
+               L19 33Q21.5 30 19 27L9 15C5 10 7 5 13 5Z"
+          />
+          <g fill="currentColor">
+            <path className="sand-source" d="M14 10H34Q37 10 35 13L24 28L13 13Q11 10 14 10Z" />
+            <path className="sand-stream" d="M24 27v21" stroke="currentColor"
+              strokeWidth="1.6" strokeLinecap="round" strokeDasharray="1 3" />
+            <path className="sand-pile" d="M34 50H14Q11 50 13 47L24 32L35 47Q37 50 34 50Z" />
+          </g>
+        </svg>
         <span className="via-wait-label">
           {t(selectedDefinition ? 'Loading...' : 'Searching for devices...')}
         </span>
@@ -239,7 +253,7 @@ const LoaderPane = styled(CenterPane)`
   display: flex;
   align-items: center;
   justify-content: center;
-  row-gap: 24px;
+  row-gap: 68px;
   position: absolute;
   bottom: 50px;
   top: 50px;

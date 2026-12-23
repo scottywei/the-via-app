@@ -6,7 +6,7 @@ import {useTranslation} from 'react-i18next';
 
 const Container = styled.div`
   position: absolute;
-  right: 58px;
+  right: 66px;
   display: flex;
 `;
 
