@@ -7,13 +7,15 @@ export const HiddenInput = styled.input`
   height: 0;
 `;
 
-const Switch = styled.label`
+const Switch = styled.label.attrs({className: 'via-switch'})`
   position: relative;
   display: inline-block;
   width: 60px;
   height: 34px;
 `;
-const Slider = styled.span<{$ischecked?: boolean}>`
+const Slider = styled.span.attrs({className: 'via-switch-track'})<{
+  $ischecked?: boolean;
+}>`
   position: absolute;
   cursor: pointer;
   top: 0;

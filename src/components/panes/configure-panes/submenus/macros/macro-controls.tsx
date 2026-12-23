@@ -18,7 +18,9 @@ import {IconButtonTooltip} from 'src/components/inputs/tooltip';
 import styled from 'styled-components';
 import {useTranslation} from 'react-i18next';
 
-const MacroEditControlsContainer = styled.div`
+const MacroEditControlsContainer = styled.div.attrs({
+  className: 'via-macro-controls',
+})`
   background: var(--bg_menu);
   display: inline-flex;
   align-items: center;

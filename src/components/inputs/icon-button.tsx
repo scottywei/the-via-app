@@ -70,7 +70,13 @@ export const IconButtonContainer = styled(IconButton)`
   border-right: 1px solid var(--border_color_icon);
 `;
 
-export const IconToggleContainer = styled(IconButton)<{$selected: boolean}>`
+export const IconToggleContainer = styled(IconButton).attrs<{
+  $selected: boolean;
+}>((props) => ({
+  className: 'via-icon-toggle',
+  'data-selected': props.$selected ? 'true' : 'false',
+  'aria-pressed': props.$selected,
+}))<{$selected: boolean}>`
   cursor: pointer;
   transition: all 0.4s ease;
   background: ${(props) =>

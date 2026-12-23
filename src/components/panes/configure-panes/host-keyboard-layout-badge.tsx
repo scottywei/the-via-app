@@ -18,7 +18,7 @@ const Container = styled.div`
   flex: 0 0 auto;
 `;
 
-const LayoutTitle = styled.label`
+const LayoutTitle = styled.label.attrs({className: 'via-badge-trigger'})`
   pointer-events: all;
   display: inline-block;
   background: var(--color_accent);
@@ -39,7 +39,9 @@ const LayoutTitle = styled.label`
   }
 `;
 
-const LayoutList = styled.ul<{$show: boolean}>`
+const LayoutList = styled.ul.attrs({className: 'via-badge-list'})<{
+  $show: boolean;
+}>`
   padding: 0;
   border: 1px solid var(--bg_control);
   width: 220px;

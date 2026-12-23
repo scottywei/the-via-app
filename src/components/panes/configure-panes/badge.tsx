@@ -30,7 +30,7 @@ const Container = styled.div`
   flex: 0 0 auto;
 `;
 
-const KeyboardTitle = styled.label`
+const KeyboardTitle = styled.label.attrs({className: 'via-badge-trigger'})`
   pointer-events: all;
   display: inline-block;
   background: var(--color_accent);
@@ -51,7 +51,9 @@ const KeyboardTitle = styled.label`
   }
 `;
 
-const KeyboardList = styled.ul<{$show: boolean}>`
+const KeyboardList = styled.ul.attrs({className: 'via-badge-list'})<{
+  $show: boolean;
+}>`
   padding: 0;
   border: 1px solid var(--bg_control);
   width: 160px;

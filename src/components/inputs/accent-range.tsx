@@ -23,7 +23,10 @@ const Container = styled.span<{$mode?: number}>`
   }};
 `;
 
-const SliderInput = styled.input.attrs({type: 'range'})<any>`
+const SliderInput = styled.input.attrs({
+  type: 'range',
+  className: 'via-range',
+})<any>`
   accent-color: var(--color_accent);
   width: ${(props) => {
     switch (props.$mode) {
@@ -40,7 +43,9 @@ const SliderInput = styled.input.attrs({type: 'range'})<any>`
   flex: none;
 `;
 
-export const RangeValueDisplay = styled.span`
+export const RangeValueDisplay = styled.span.attrs({
+  className: 'via-range-value',
+})`
   text-align: right;
   font-size: 20px;
   color: var(--color_label_highlighted);
@@ -74,6 +79,12 @@ export const AccentRange: React.FC<
   const currentValue = Number(
     props.value ?? props.defaultValue ?? props.min ?? 0,
   );
+  const min = Number(props.min ?? 0);
+  const max = Number(props.max ?? 100);
+  const ratio =
+    Number.isFinite(min) && Number.isFinite(max) && max > min
+      ? Math.min(1, Math.max(0, (currentValue - min) / (max - min)))
+      : 0;
   const [draftValue, setDraftValue] = useState(String(currentValue));
   const isEditing = useRef(false);
   const cancelDraft = useRef(false);
@@ -143,6 +154,12 @@ export const AccentRange: React.FC<
         {...props}
         $mode={numericMode} /* Pass numeric mode here too */
         value={currentValue}
+        style={
+          {
+            ...props.style,
+            '--range-ratio': ratio,
+          } as React.CSSProperties
+        }
         onChange={handleSliderChange}
       />
 

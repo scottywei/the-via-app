@@ -9,7 +9,7 @@ import {
 import styled from 'styled-components';
 import {useTranslation} from 'react-i18next';
 
-const Container = styled.div`
+const Container = styled.div.attrs({className: 'via-layer-control'})`
   position: absolute;
   left: 15px;
   font-weight: 400;
@@ -21,7 +21,10 @@ const Label = styled.label`
   color: var(--color_label-highlighted);
   margin-right: 6px;
 `;
-const LayerButton = styled.button<{$selected?: boolean}>`
+const LayerButton = styled.button.attrs<{$selected?: boolean}>((props) => ({
+  className: 'via-layer-button',
+  'aria-pressed': !!props.$selected,
+}))<{$selected?: boolean}>`
   outline: none;
   font-variant-numeric: tabular-nums;
   border: none;

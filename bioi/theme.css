@@ -22,6 +22,13 @@ html[data-theme-family='bioi'] {
   --bio-option-selected: #5fe0e0;
   --bio-option-text: #302e2d;
   --bio-on-cyan: #fff;
+  --bio-range-track: rgba(62, 58, 57, 0.18);
+  --bio-range-thumb-hover: #151414;
+  --bio-switch-track: var(--bio-range-track);
+  --bio-switch-knob: var(--bio-black);
+  --bio-switch-on-track: var(--bio-black);
+  --bio-switch-on-knob: var(--bio-cyan);
+  --bio-border-cell: var(--bio-black);
   --bio-error: #982634;
   --bio-warning: #744100;
 }
@@ -38,6 +45,13 @@ html[data-theme-family='bioi'][data-theme-mode='dark'] {
   --bio-option-selected: #284746;
   --bio-option-text: var(--bio-button-text);
   --bio-on-cyan: #2e2b2a;
+  --bio-range-track: var(--bio-paper);
+  --bio-range-thumb-hover: var(--bio-cyan-soft);
+  --bio-switch-track: var(--bio-range-track);
+  --bio-switch-knob: #6f6b69;
+  --bio-switch-on-track: var(--bio-black);
+  --bio-switch-on-knob: var(--bio-paper);
+  --bio-border-cell: #606060;
   --bio-error: #ffb5bc;
   --bio-warning: #ffce83;
 }
@@ -46,13 +60,13 @@ html[data-theme-family='bioi'][data-theme-mode] {
   --color_label-highlighted: var(--bio-black);
   --color_button: var(--bio-ink);
   --border_color_icon: var(--bio-black);
-  --border_color_cell: var(--bio-black);
+  --border_color_cell: var(--bio-border-cell);
   --bg_icon: var(--bio-ink);
   --bg_icon-highlighted: var(--bio-black);
   --color_icon-highlighted: var(--bio-on-cyan);
   --color_icon_highlighted: var(--bio-on-cyan);
   --bg_menu: var(--bio-paper);
-  --bg_submenu-selected: var(--bio-cyan-tint);
+  --bg_submenu-selected: var(--bio-range-track);
   --color_control: var(--bio-paper);
   --color_control-disabled: var(--bio-cyan-tint);
   --bg_control: var(--bio-cyan-tint);
@@ -60,7 +74,7 @@ html[data-theme-family='bioi'][data-theme-mode] {
   --bg_control_disabled: var(--bio-cyan-tint);
   --bg_control-highlighted: var(--bio-cyan-soft);
   --color_control-highlighted: var(--bio-on-cyan);
-  --color_dark_grey: var(--bio-cyan-tint);
+  --color_dark_grey: var(--bio-cyan);
   --color_error: var(--bio-error);
   --color_warning: var(--bio-warning);
   --color_icon-top: var(--bio-black);
@@ -238,10 +252,10 @@ html[data-theme-family='bioi'] .via-navbar :focus-visible {
   overflow: hidden;
 }
 
-html[data-theme-family='bioi'] .via-menu-cell {
+html[data-theme-family='bioi'] :is(.via-menu-cell, .via-submenu-cell) {
   background: var(--bio-cyan);
 }
-html[data-theme-family='bioi'] :is(.via-select, .via-language-list) {
+html[data-theme-family='bioi'] :is(.via-select, .via-language-list, .via-badge-list) {
   --bg_menu: var(--bio-button);
   --bg_control: #595553;
   --color_accent: var(--bio-button-text);
@@ -254,8 +268,63 @@ html[data-theme-family='bioi'] :is(.via-select, .via-language-list) {
 html[data-theme-family='bioi'] .via-select > div:has(input) {
   border-color: var(--bio-button-border);
 }
-html[data-theme-family='bioi'][data-theme-mode='dark'] .via-language-list {
+html[data-theme-family='bioi'][data-theme-mode='dark']
+  :is(.via-language-list, .via-badge-list) {
   border-color: transparent;
+}
+html[data-theme-family='bioi'] .via-layer-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+html[data-theme-family='bioi'] .via-layer-control > label {
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  margin-right: 4px;
+}
+html[data-theme-family='bioi'] .via-layer-button {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1;
+}
+html[data-theme-family='bioi']
+  .via-layer-button[aria-pressed='false']:hover {
+  background: var(--bio-range-track);
+  color: var(--bio-black);
+}
+html[data-theme-family='bioi']
+  .via-layer-button[aria-pressed='true']:hover {
+  background: var(--bio-black);
+  color: var(--bio-on-cyan);
+}
+html[data-theme-family='bioi'] .via-badge-trigger {
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--bio-button-border);
+  border-top: none;
+  background: var(--bio-button);
+  color: var(--bio-button-text);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+html[data-theme-family='bioi'] .via-badge-trigger:hover {
+  filter: none;
+  background: #151414;
+  color: #5fe0e0;
+}
+html[data-theme-family='bioi'] .via-badge-list button {
+  font-size: 0.92rem;
+  line-height: 1.4;
+  padding: 6px 10px;
 }
 html[data-theme-family='bioi'][data-theme-mode='dark']
   :is(.via-button, .via-icon-action):focus-visible {
@@ -306,8 +375,8 @@ html[data-theme-family='bioi'] .via-case > div {
   --box-shadow-keyboard: none;
 }
 html[data-theme-family='bioi'] .via-case > div:first-child {
-  outline: 1px solid var(--bio-black);
-  outline-offset: -1px;
+  border: 0;
+  outline: 0;
 }
 html[data-theme-family='bioi'] .via-key {
   /* Inset each face by 1px without moving the key or its hit area. */
@@ -336,23 +405,61 @@ html[data-theme-family='bioi'][data-theme-mode='dark']
   .via-key[data-key-color='#ffffff' i] > div:has(canvas) {
   box-shadow: none;
 }
-html[data-theme-family='bioi'] :is(.via-keycode, .via-icon-action) {
+html[data-theme-family='bioi'] .via-keycode {
   background: var(--bio-button);
   color: var(--bio-button-text);
   --color_button: var(--bio-button-text);
   box-shadow: none;
   border-color: var(--bio-button-border);
 }
+html[data-theme-family='bioi'] .via-keycode:hover {
+  background: #151414;
+  color: #5fe0e0;
+  transform: none;
+}
+html[data-theme-family='bioi'] .via-macro-controls {
+  background: var(--bio-cyan);
+}
+html[data-theme-family='bioi'] .via-icon-action {
+  background: var(--bio-range-track);
+  color: var(--bio-black);
+  --color_button: var(--bio-black);
+  box-shadow: none;
+  border-color: var(--border_color_icon);
+}
 html[data-theme-family='bioi'] .via-icon-action svg {
   color: inherit;
 }
 html[data-theme-family='bioi'] .via-icon-action:disabled {
-  opacity: 0.5;
+  background: var(--bio-cyan);
+  color: var(--bio-ink);
+  opacity: 1;
 }
-html[data-theme-family='bioi'] :is(.via-keycode, .via-icon-action):hover {
-  background: #151414;
-  color: #5fe0e0;
+html[data-theme-family='bioi'] .via-icon-action:disabled svg {
+  opacity: 0.4;
+}
+html[data-theme-family='bioi'] .via-icon-action:not(:disabled):hover {
+  background: var(--bio-switch-on-track);
+  color: var(--bio-switch-on-knob);
   transform: none;
+}
+html[data-theme-family='bioi'] .via-icon-toggle[data-selected='false'] {
+  background: var(--bio-cyan);
+  color: var(--bio-ink);
+}
+html[data-theme-family='bioi']
+  .via-icon-toggle[data-selected='false']:not(:disabled):hover {
+  background: var(--bio-range-track);
+  color: var(--bio-black);
+}
+html[data-theme-family='bioi'] .via-icon-toggle[data-selected='true'] {
+  background: var(--bio-switch-on-track);
+  color: var(--bio-switch-on-knob);
+}
+html[data-theme-family='bioi']
+  .via-icon-toggle[data-selected='true']:not(:disabled):hover {
+  background: var(--bio-range-thumb-hover);
+  color: var(--bio-switch-on-knob);
 }
 
 html[data-theme-family='bioi'] .bioi-toolbar-button svg {
@@ -364,6 +471,134 @@ html[data-theme-family='bioi'] .bioi-toolbar-button .fa-language {
 }
 html[data-theme-family='bioi'] .via-select {
   font-size: 1rem;
+}
+html[data-theme-family='bioi'] .via-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+html[data-theme-family='bioi'] .via-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--bio-black) calc(7px + (100% - 14px) * var(--range-ratio, 0)),
+    var(--bio-range-track) calc(7px + (100% - 14px) * var(--range-ratio, 0))
+  );
+}
+html[data-theme-family='bioi'] .via-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--bio-black);
+  box-shadow: none;
+}
+html[data-theme-family='bioi'] .via-range::-moz-range-track {
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--bio-range-track);
+}
+html[data-theme-family='bioi'] .via-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bio-black);
+}
+html[data-theme-family='bioi'] .via-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--bio-black);
+  box-shadow: none;
+}
+html[data-theme-family='bioi']
+  .via-range:is(:hover, :active)::-webkit-slider-thumb {
+  background: var(--bio-range-thumb-hover);
+}
+html[data-theme-family='bioi']
+  .via-range:is(:hover, :active)::-moz-range-thumb {
+  background: var(--bio-range-thumb-hover);
+}
+html[data-theme-family='bioi'] .via-range:focus-visible {
+  outline: 2px solid var(--bio-black);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+html[data-theme-family='bioi'][data-theme-mode='dark']
+  .via-range:focus-visible {
+  outline-color: var(--bio-ink);
+}
+html[data-theme-family='bioi'] .via-range:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+html[data-theme-family='bioi'] .via-range-value {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--bio-ink);
+  min-width: 32px;
+}
+html[data-theme-family='bioi'] .via-switch {
+  width: 48px;
+  height: 26px;
+}
+html[data-theme-family='bioi'] .via-switch-track {
+  border-radius: 5px;
+  background-color: var(--bio-switch-track);
+  transition: background-color 0.15s ease;
+}
+html[data-theme-family='bioi'] .via-switch-track::before {
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  bottom: 3px;
+  border-radius: 3px;
+  background-color: var(--bio-switch-knob);
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+html[data-theme-family='bioi']
+  .via-switch
+  input:checked
+  + .via-switch-track {
+  background-color: var(--bio-switch-on-track);
+}
+html[data-theme-family='bioi']
+  .via-switch
+  input:checked
+  + .via-switch-track::before {
+  transform: translateX(22px);
+  background-color: var(--bio-switch-on-knob);
+}
+html[data-theme-family='bioi']
+  .via-switch
+  input:focus-visible
+  + .via-switch-track {
+  outline: 2px solid var(--bio-black);
+  outline-offset: 2px;
+}
+html[data-theme-family='bioi'][data-theme-mode='dark']
+  .via-switch
+  input:focus-visible
+  + .via-switch-track {
+  outline-color: var(--bio-ink);
+}
+html[data-theme-family='bioi']
+  .via-switch
+  input:disabled
+  + .via-switch-track {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 html[data-theme-family='bioi'] .tooltip > div:first-child {
   font-family: inherit !important;

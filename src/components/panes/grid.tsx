@@ -47,7 +47,7 @@ export const SpanOverflowCell = styled(Cell)`
   grid-column: span 2;
 `;
 
-export const SubmenuCell = styled(Cell)`
+export const SubmenuCell = styled(Cell).attrs({className: 'via-submenu-cell'})`
   border-top: 1px solid var(--border_color_cell);
   background: var(--bg_control);
 `;
