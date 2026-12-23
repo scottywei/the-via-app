@@ -40,9 +40,15 @@ G60 Bluefruit、DuoChord 分别使用全布局版本。精简版与同系列全�
 
 ## 发布
 
-生产站 https://bioi.io/via 由独立 Vercel 项目 bioi-via 提供，稳定域名为 https://bioi-via.vercel.app 。当前通过 CLI 从 bioi 分支部署，推送 GitHub 不会自动上线。首次云端构建使用项目默认的 Node.js 26，本地验证使用 Node.js 24。
+生产站 https://bioi.io/via 由独立 Vercel 项目 bioi-via 提供，稳定域名为 https://bioi-via.vercel.app 。项目已关联 GitHub 仓库 `scottywei/the-via-app`，Production Branch 为 `bioi`：将变更合入并推送到 `origin/bioi` 即自动触发生产构建与上线；推送 `bioi-develop` 会生成 Preview 预览部署；Ignore Command 会自动跳过 `main` 及不含 `vercel.json` 的分支。云端构建使用项目默认的 Node.js 26，本地验证使用 Node.js 24。
 
-在仓库根目录确认分支和工作区内容。首次在新电脑部署时，先使用有权限的账号登录并关联 bioi-via。部署命令会上传本地工作区，排除 .vercelignore 中列出的内容。
+```sh
+git switch bioi
+git merge --ff-only bioi-develop
+git push origin bioi
+```
+
+如需临时通过 CLI 手动发布，可在仓库根目录先关联项目再执行生产部署（会上传本地工作区，排除 .vercelignore 中列出的内容）：
 
 ```sh
 git status -sb
