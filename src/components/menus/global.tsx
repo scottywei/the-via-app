@@ -12,7 +12,6 @@ import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {CategoryMenuTooltip} from '../inputs/tooltip';
 import {TabLink} from './tab-link';
 import {ErrorLink, ErrorsPaneConfig} from '../panes/errors';
-import {ExternalLinks} from './external-links';
 import {useTranslation} from 'react-i18next';
 import {LanguageSelect} from './language-select';
 import {BioiHeader} from '../../../bioi/Header';
@@ -98,7 +97,6 @@ export const UnconnectedGlobalMenu = ({
         <ErrorLink disabled={firmwareLocked} />
         {Panes}
         <LanguageSelect />
-        <ExternalLinks />
       </GlobalContainer>
     </React.Fragment>
   );

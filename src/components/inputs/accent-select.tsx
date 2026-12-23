@@ -93,6 +93,7 @@ export const AccentSelect: React.FC<Props> = (props) => {
   const {t} = useTranslation();
   return (
     <Select
+      className="via-select"
       placeholder={t('Select...')}
       noOptionsMessage={() => t('No options')}
       {...props}

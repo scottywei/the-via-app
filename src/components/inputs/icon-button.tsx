@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const IconButton = styled.button`
+export const IconButton = styled.button.attrs({className: 'via-icon-action'})`
   appearance: none;
   width: 40px;
   position: relative;

@@ -5,7 +5,9 @@ type AccentButtonProps = {
   onClick?: (...a: any[]) => void;
 };
 
-const AccentButtonBase = styled.button<AccentButtonProps>`
+const AccentButtonBase = styled.button.attrs({
+  className: 'via-button',
+})<AccentButtonProps>`
   height: 40px;
   padding: 0 15px;
   line-height: 40px;

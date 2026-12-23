@@ -51,7 +51,7 @@ export const Case = React.memo((props: {width: number; height: number}) => {
     getDarkenedColor(outsideColor, num),
   );
   return (
-    <CaseGroup>
+    <CaseGroup className="via-case">
       <OuterCase
         background={outsideColor}
         width={outsideWidth}

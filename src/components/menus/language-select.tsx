@@ -7,7 +7,7 @@ import {useTranslation} from 'react-i18next';
 
 const Container = styled.div`
   position: absolute;
-  right: 200px;
+  right: 58px;
   font-size: 18px;
 `;
 
@@ -101,7 +101,7 @@ const LanguageSelectors: React.FC<{
   return (
     <>
       {props.show && <ClickCover onClick={props.onClickOut} />}
-      <LanguageList $show={props.show}>
+      <LanguageList className="via-language-list" $show={props.show}>
         {langs.map(({lang, code}) => {
           return (
             <LanugaeButton

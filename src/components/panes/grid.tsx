@@ -16,7 +16,7 @@ export const Cell = styled.div`
   border-right: 1px solid var(--border_color_cell);
 `;
 
-export const MenuCell = styled(Cell)`
+export const MenuCell = styled(Cell).attrs({className: 'via-menu-cell'})`
   background: var(--bg_menu);
   border-top: 1px solid var(--border_color_cell);
   min-height: 0;

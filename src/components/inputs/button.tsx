@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const Button = styled.div`
+export const Button = styled.div.attrs({className: 'via-keycode'})`
   display: flex;
   transition: transform 0.2s ease-out;
   user-select: none;

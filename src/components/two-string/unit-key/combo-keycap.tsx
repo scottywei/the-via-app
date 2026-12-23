@@ -31,6 +31,8 @@ export const ComboKeycap = (props: any) => {
     <>
       <KeycapContainer {...otherProps}>
         <ComboKeyBoundingContainer
+          className="via-combo-key"
+          $face={props.color.c}
           $selected={props.selected}
           onClick={onClick}
           onPointerDown={onPointerDown}
@@ -42,8 +44,8 @@ export const ComboKeycap = (props: any) => {
             animation: props.disabled
               ? 'initial' // This prevents the hover animation from firing when the keycap can't be interacted with
               : props.selected
-              ? '.75s infinite alternate select-glow'
-              : '',
+                ? '.75s infinite alternate select-glow'
+                : '',
             transform: `translateX(${
               (-Math.abs(r1[0] - r2[0]) * CSSVarObject.keyXPos) / 2
             }px) perspective(100px) translateZ(${props.keycapZ}px)`,
@@ -60,7 +62,7 @@ export const ComboKeycap = (props: any) => {
             style={{
               position: 'absolute',
               borderRadius: 3,
-              background: getDarkenedColor(props.color.c, 0.8),
+              background: `var(--flat-key, ${getDarkenedColor(props.color.c, 0.8)})`,
               transform: `translate(${CSSVarObject.keyXPos * r1[0]}px,${
                 CSSVarObject.keyYPos * r1[1]
               }px)`,
@@ -75,7 +77,7 @@ export const ComboKeycap = (props: any) => {
               transform: `translate(${CSSVarObject.keyXPos * r2[0]}px,${
                 CSSVarObject.keyYPos * r2[1]
               }px)`,
-              background: getDarkenedColor(props.color.c, 0.8),
+              background: `var(--flat-key, ${getDarkenedColor(props.color.c, 0.8)})`,
               width: r2[2] * CSSVarObject.keyXPos - CSSVarObject.keyXSpacing,
               height: r2[3] * CSSVarObject.keyYPos - CSSVarObject.keyYSpacing,
             }}
@@ -84,7 +86,7 @@ export const ComboKeycap = (props: any) => {
             style={{
               position: 'absolute',
               borderRadius: 3,
-              background: getDarkenedColor(props.color.c, 0.8),
+              background: `var(--flat-key, ${getDarkenedColor(props.color.c, 0.8)})`,
               transform: `translate(${CSSVarObject.keyXPos * r1[0] + 1}px,${
                 1 + CSSVarObject.keyYPos * r1[1]
               }px)`,
@@ -185,7 +187,11 @@ export const ComboKeycap = (props: any) => {
   );
 };
 
-const ComboKeyBoundingContainer = styled.div<{$selected: boolean}>`
+const ComboKeyBoundingContainer = styled.div<{
+  $selected: boolean;
+  $face: string;
+}>`
+  --key-face: ${(p) => p.$face};
   box-sizing: border-box;
   transition: transform 0.2s ease-out;
   animation: ${(p) =>
@@ -199,7 +205,8 @@ const ComboKeyBoundingContainer = styled.div<{$selected: boolean}>`
 const ComboKeyRectContainer = styled.div<{}>`
   box-sizing: border-box;
   padding: 2px 6px 10px 6px;
-  box-shadow: inset -1px -1px 0 rgb(0 0 0 / 20%),
+  box-shadow:
+    inset -1px -1px 0 rgb(0 0 0 / 20%),
     inset 1px 1px 0 rgb(255 255 255 / 20%);
 `;
 const ComboKeyBGContainer = styled.div<{}>`

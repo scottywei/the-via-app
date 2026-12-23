@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
-import {faPlus} from '@fortawesome/free-solid-svg-icons';
+import {faPlus, faHourglassHalf} from '@fortawesome/free-solid-svg-icons';
 import styled from 'styled-components';
-import ChippyLoader from '../chippy-loader';
+
 import LoadingText from '../loading-text';
 import {CenterPane, ConfigureBasePane} from './pane';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
@@ -40,7 +40,7 @@ import {getIsMacroFeatureSupported} from 'src/store/macrosSlice';
 import {getConnectedDevices, getSupportedIds} from 'src/store/devicesSlice';
 import {isElectron} from 'src/utils/running-context';
 import {useAppDispatch} from 'src/store/hooks';
-import {getRenderMode, getSelectedTheme} from 'src/store/settingsSlice';
+
 import {useTranslation} from 'react-i18next';
 
 const MenuContainer = styled.div`
@@ -186,13 +186,11 @@ const getRowsForKeyboardV2 = (
 };
 
 const Loader: React.FC<{
-  loadProgress: number;
   selectedDefinition: VIADefinitionV2 | VIADefinitionV3 | null;
 }> = (props) => {
   const {t} = useTranslation();
-  const {loadProgress, selectedDefinition} = props;
+  const {selectedDefinition} = props;
   const dispatch = useAppDispatch();
-  const theme = useAppSelector(getSelectedTheme);
 
   const connectedDevices = useAppSelector(getConnectedDevices);
   const supportedIds = useAppSelector(getSupportedIds);
@@ -213,7 +211,13 @@ const Loader: React.FC<{
 
   return (
     <LoaderPane>
-      {<ChippyLoader theme={theme} progress={loadProgress || null} />}
+      <div className="via-wait" role="status">
+        <FontAwesomeIcon icon={faHourglassHalf} />
+        <span aria-hidden="true">...</span>
+        <span className="via-wait-label">
+          {t(selectedDefinition ? 'Loading...' : 'Searching for devices...')}
+        </span>
+      </div>
 
       {(showButton || noConnectedDevices) && !noSupportedIds && !isElectron ? (
         <AccentButtonLarge
@@ -235,7 +239,7 @@ const LoaderPane = styled(CenterPane)`
   display: flex;
   align-items: center;
   justify-content: center;
-  row-gap: 50px;
+  row-gap: 24px;
   position: absolute;
   bottom: 50px;
   top: 50px;
@@ -247,17 +251,11 @@ const LoaderPane = styled(CenterPane)`
 export const ConfigurePane = () => {
   const selectedDefinition = useAppSelector(getSelectedDefinition);
   const loadProgress = useAppSelector(getLoadProgress);
-  const renderMode = useAppSelector(getRenderMode);
 
   const showLoader = !selectedDefinition || loadProgress !== 1;
 
   return showLoader ? (
-    renderMode === '2D' ? (
-      <Loader
-        selectedDefinition={selectedDefinition || null}
-        loadProgress={loadProgress}
-      />
-    ) : null
+    <Loader selectedDefinition={selectedDefinition || null} />
   ) : (
     <ConfigureBasePane>
       <ConfigureGrid />

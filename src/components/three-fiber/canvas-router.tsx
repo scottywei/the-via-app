@@ -1,9 +1,5 @@
-import {useTranslation} from 'react-i18next';
-import {faSpinner, faUnlock} from '@fortawesome/free-solid-svg-icons';
-import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {a, config, useSpring} from '@react-spring/three';
 import {
-  Html,
   OrbitControls,
   SpotLight,
   useGLTF,
@@ -11,7 +7,6 @@ import {
 } from '@react-three/drei';
 import {Canvas} from '@react-three/fiber';
 import {DefinitionVersionMap, KeyColorType} from '@the-via/reader';
-import cubeySrc from 'assets/models/cubey.glb';
 import glbSrc from 'assets/models/keyboard_components.glb';
 import React, {Suspense, useCallback, useEffect, useMemo, useRef} from 'react';
 import {shallowEqual} from 'react-redux';
@@ -19,7 +14,6 @@ import {
   getCustomDefinitions,
   getSelectedDefinition,
 } from 'src/store/definitionsSlice';
-import {reloadConnectedDevices} from 'src/store/devicesThunks';
 import {useAppDispatch, useAppSelector} from 'src/store/hooks';
 import {
   getConfigureKeyboardIsSelectable,
@@ -35,15 +29,12 @@ import {OVERRIDE_HID_CHECK} from 'src/utils/override';
 import {useSize} from 'src/utils/use-size';
 import {Object3D, SpotLight as ThreeSpotLight} from 'three';
 import {useLocation} from 'wouter';
-import {AccentButtonLarge} from '../inputs/accent-button';
 import {ConfigureKeyboard} from '../n-links/keyboard/configure';
 import {Design} from '../n-links/keyboard/design';
 import {Test} from '../n-links/keyboard/test';
 import {Camera} from './camera';
-import {LoaderCubey} from './loader-cubey';
 import {UpdateUVMaps} from './update-uv-maps';
 
-useGLTF.preload(cubeySrc, true, true);
 useGLTF.preload(glbSrc, true, true);
 
 const KeyboardBG: React.FC<{
@@ -85,21 +76,16 @@ const LazyRouter = React.lazy(async () => {
 });
 
 export const NonSuspenseCanvasRouter = () => {
-  const {t} = useTranslation();
   const [path] = useLocation();
-  const body = useRef(document.body);
   const containerRef = useRef(null);
   const loadProgress = useAppSelector(getLoadProgress);
   const {progress} = useProgress();
   const dispatch = useAppDispatch();
-  const dimensions = useSize(body);
   const localDefinitions = Object.values(useAppSelector(getCustomDefinitions));
   const selectedDefinition = useAppSelector(getSelectedDefinition);
   const definitionVersion = useAppSelector(getDesignDefinitionVersion);
   const theme = useAppSelector(getSelectedTheme);
   const accentColor = useMemo(() => theme[KeyColorType.Accent].c, [theme]);
-  const showLoader =
-    path === '/' && (!selectedDefinition || loadProgress !== 1);
   useGLTF(glbSrc, true, true);
   const versionDefinitions: DefinitionVersionMap[] = useMemo(
     () =>
@@ -127,7 +113,6 @@ export const NonSuspenseCanvasRouter = () => {
     getConfigureKeyboardIsSelectable,
   );
 
-  const hideTerrainBG = showLoader;
   return (
     <>
       <div
@@ -135,71 +120,20 @@ export const NonSuspenseCanvasRouter = () => {
           height: 500,
           width: '100%',
           top: 0,
-          transform: hideCanvasScene
-            ? !hideTerrainBG
-              ? 'translateY(-500px)'
-              : !dimensions
-              ? ''
-              : `translateY(${-300 + dimensions!.height / 2}px)`
-            : '',
-          position: hideCanvasScene && !hideTerrainBG ? 'absolute' : 'relative',
+          transform: hideCanvasScene ? 'translateY(-500px)' : '',
+          position: hideCanvasScene ? 'absolute' : 'relative',
           overflow: 'visible',
           zIndex: 0,
-          visibility: hideCanvasScene && !hideTerrainBG ? 'hidden' : 'visible',
+          visibility: hideCanvasScene ? 'hidden' : 'visible',
         }}
         ref={containerRef}
       >
         <Canvas flat={true} shadows style={{overflow: 'visible'}}>
           <UpdateUVMaps />
           <Lights />
-          <KeyboardBG
-            onClick={terrainOnClick}
-            color={accentColor}
-            visible={!hideTerrainBG}
-          />
+          <KeyboardBG onClick={terrainOnClick} color={accentColor} visible />
           <OrbitControls enabled={false} />
           <Camera />
-          <LoaderCubey
-            theme={theme}
-            visible={hideTerrainBG && !selectedDefinition}
-          />
-          <Html
-            center
-            position={[
-              0,
-              hideTerrainBG ? (!selectedDefinition ? -1 : 0) : 10,
-              -19,
-            ]}
-          >
-            {showAuthorizeButton ? (
-              !selectedDefinition ? (
-                <AccentButtonLarge
-                  onClick={() =>
-                    dispatch(reloadConnectedDevices({requestAuthorization: true}))
-                  }
-                  style={{width: 'max-content'}}
-                >
-                  {t('Authorize device')}
-                  <FontAwesomeIcon
-                    style={{marginLeft: '10px'}}
-                    icon={faUnlock}
-                  />
-                </AccentButtonLarge>
-              ) : (
-                <>
-                  <div
-                    style={{
-                      textAlign: 'center',
-                      color: 'var(--color_accent)',
-                      fontSize: 60,
-                    }}
-                  >
-                    <FontAwesomeIcon spinPulse icon={faSpinner} />
-                  </div>
-                </>
-              )
-            ) : null}
-          </Html>
           <KeyboardGroup
             containerRef={containerRef}
             configureKeyboardIsSelectable={configureKeyboardIsSelectable}
