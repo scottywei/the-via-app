@@ -50,12 +50,20 @@ const alternatives = new Set([
   'g60/bluefruit/g60.json',
   'g60/duochord/g60_duochord.json',
 ]);
+// Older DuoChord builds share Bluefruit's 0x6080 PID. Neither Vial
+// build supports the upstream G60's VIA v2 lighting commands.
+const unlitV2 = new Set([
+  'g60/bluefruit/g60-all-layouts.json',
+  'g60/duochord/g60_duochord_all_layouts.json',
+]);
 const local = {v2: new Map(), v3: new Map()};
 const skipped = [];
 for (const file of files('bioi/keyboards')) {
   const data = JSON.parse(readFileSync('bioi/keyboards/' + file, 'utf8'));
   const {lighting, ...v3} = data;
-  if (lighting) {
+  if (unlitV2.has(file)) {
+    add(local.v2, convert('v2', {...data, lighting: 'none'}, file), file);
+  } else if (lighting) {
     add(local.v2, convert('v2', data, file), file);
     v3.menus = [lighting];
     v3.keycodes = [lighting + '_keycodes'];

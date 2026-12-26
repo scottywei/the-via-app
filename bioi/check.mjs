@@ -34,4 +34,17 @@ for (const path of globSync('bioi/keyboards/**/*.json')) {
   if (kb.lighting) assert.ok(v2.includes(id));
   if (!/g60(_duochord)?\.json$/.test(path)) assert.equal(built.name, kb.name);
 }
+for (const [id, keyCount] of [
+  [0x81016080, 4],
+  [0x81018080, 11],
+]) {
+  assert.ok(v2.includes(id));
+  const legacy = json(defs + 'v2/' + id + '.json');
+  const current = json(defs + 'v3/' + id + '.json');
+  assert.equal(legacy.lighting, 'none');
+  assert.equal(legacy.customKeycodes.length, keyCount);
+  assert.deepEqual(legacy.matrix, current.matrix);
+  assert.deepEqual(legacy.layouts, current.layouts);
+  assert.deepEqual(legacy.customKeycodes, current.customKeycodes);
+}
 console.log('Verified', local.size, 'BIOI devices and', ids.size, 'total IDs');

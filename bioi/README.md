@@ -38,6 +38,8 @@ definitions.mjs 使用锁定的 via-keyboards 源数据及官方 @the-via/reader
 
 G60 Bluefruit、DuoChord 分别使用全布局版本。精简版与同系列全布局版共用 ID，可在 VIA 设计页手动导入。Morgan65 和 S65 保留 v2，同时从 lighting 生成 v3 对应的菜单和键码。发布前用真机检查布局选项、改键和灯效。
 
+G60 的两份全布局定义还会生成关闭灯光查询的 v2 版本。旧 DuoChord 与 Bluefruit 共用 PID `0x6080`，自动加载 4 个共用键码。修正后的 DuoChord 使用 `0x8080`，v2 和 v3 均提供 11 个键码。
+
 ## 发布
 
 生产站 https://bioi.io/via 由独立 Vercel 项目 bioi-via 提供，稳定域名为 https://bioi-via.vercel.app 。项目已关联 GitHub 仓库 `scottywei/the-via-app`，Production Branch 为 `bioi`：将变更合入并推送到 `origin/bioi` 即自动触发生产构建与上线；推送 `bioi-develop` 会生成 Preview 预览部署；Ignore Command 会自动跳过 `main` 及不含 `vercel.json` 的分支。云端构建使用项目默认的 Node.js 26，本地验证使用 Node.js 24。
